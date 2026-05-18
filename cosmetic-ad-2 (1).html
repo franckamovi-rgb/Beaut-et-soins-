@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cosmétiques – Glow Naturel</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --rose: #f2c4c4;
+    --rose-deep: #d97a8a;
+    --peach: #f9e4d4;
+    --cream: #fdf6f0;
+    --brown: #3a2018;
+    --gold: #c9975a;
+    --soft: #f8ede8;
+  }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .card {
+    background: var(--cream);
+    max-width: 480px;
+    width: 100%;
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(58, 32, 24, 0.12);
+    animation: fadeUp 0.9s cubic-bezier(.22,1,.36,1) both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(145deg, #f5cdd6 0%, #f2b8c4 40%, #e9a3b5 100%);
+    padding: 52px 36px 40px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 20%, rgba(255,255,255,.35) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 10% 90%, rgba(201,151,90,.2) 0%, transparent 60%);
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--brown);
+    background: rgba(255,255,255,.55);
+    border: 1px solid rgba(255,255,255,.8);
+    padding: 5px 16px;
+    border-radius: 100px;
+    margin-bottom: 22px;
+    backdrop-filter: blur(6px);
+    position: relative;
+  }
+
+  .hero-emoji-ring {
+    font-size: 72px;
+    display: block;
+    margin-bottom: 18px;
+    filter: drop-shadow(0 8px 20px rgba(180,80,100,.25));
+    animation: float 4s ease-in-out infinite;
+    position: relative;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 36px;
+    color: var(--brown);
+    line-height: 1.18;
+    position: relative;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 600;
+    color: #9c3352;
+  }
+
+  .hero-sub {
+    font-size: 13px;
+    font-weight: 300;
+    color: #6b3040;
+    margin-top: 12px;
+    letter-spacing: 0.3px;
+    line-height: 1.6;
+    position: relative;
+  }
+
+  /* ── BODY ── */
+  .body {
+    padding: 36px 32px;
+    background: var(--cream);
+  }
+
+  .benefits {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .benefits li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 13.5px;
+    font-weight: 300;
+    color: var(--brown);
+    letter-spacing: 0.2px;
+    line-height: 1.5;
+    animation: fadeUp .7s cubic-bezier(.22,1,.36,1) both;
+  }
+
+  .benefits li:nth-child(1) { animation-delay: .15s }
+  .benefits li:nth-child(2) { animation-delay: .25s }
+  .benefits li:nth-child(3) { animation-delay: .35s }
+  .benefits li:nth-child(4) { animation-delay: .45s }
+  .benefits li:nth-child(5) { animation-delay: .55s }
+
+  .check {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f2c4c4, #d97a8a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    box-shadow: 0 4px 12px rgba(217,122,138,.35);
+  }
+
+  /* Divider */
+  .divider {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #e8c8c8, transparent);
+    margin: 0 0 28px;
+  }
+
+  /* Tagline */
+  .tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--rose-deep);
+    text-align: center;
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+
+  /* ── CTA ── */
+  .cta-block {
+    background: linear-gradient(135deg, #3a2018 0%, #5a3025 100%);
+    border-radius: 20px;
+    padding: 24px 24px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .cta-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 400;
+  }
+
+  .cta-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .cta-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 13px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .cta-btn:hover { transform: translateY(-2px); }
+
+  .cta-btn.inbox {
+    background: linear-gradient(135deg, #f2c4c4, #d97a8a);
+    color: var(--brown);
+    box-shadow: 0 8px 24px rgba(217,122,138,.4);
+  }
+  .cta-btn.inbox:hover { box-shadow: 0 12px 30px rgba(217,122,138,.55); }
+
+  .cta-btn.phone {
+    background: rgba(255,255,255,.08);
+    color: #f5e0d0;
+    border: 1px solid rgba(255,255,255,.15);
+  }
+  .cta-btn.phone:hover { background: rgba(255,255,255,.13); }
+
+  .btn-icon { font-size: 16px; }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- HERO -->
+  <div class="hero">
+    <span class="hero-tag">✨ Soin &amp; Beauté</span>
+    <span class="hero-emoji-ring">🌸</span>
+    <h1>Dites adieu<br>aux boutons &amp; à l'<em>acné</em></h1>
+    <p class="hero-sub">Des soins spécialement formulés pour révéler<br>la beauté naturelle de votre peau.</p>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <ul class="benefits">
+      <li><span class="check">✔</span> Réduit les boutons et les taches</li>
+      <li><span class="check">✔</span> Combat l'acné efficacement</li>
+      <li><span class="check">✔</span> Rend la peau lumineuse et éclatante ✨</li>
+      <li><span class="check">✔</span> Hydrate et adoucit le corps</li>
+      <li><span class="check">✔</span> Convient à tous types de peau</li>
+    </ul>
+
+    <hr class="divider">
+
+    <p class="tagline">
+      « Parce qu'une belle peau<br>donne confiance en soi 💖 »
+    </p>
+
+    <!-- CTA -->
+    <div class="cta-block">
+      <span class="cta-label">Commander &amp; Infos</span>
+      <div class="cta-links">
+        <a href="https://wa.me/22893148515?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20vos%20produits%20cosm%C3%A9tiques%20%F0%9F%8C%B8" class="cta-btn inbox" target="_blank">
+          <span class="btn-icon">💬</span> Commander via WhatsApp
+        </a>
+        <a href="https://wa.me/22893148515" class="cta-btn phone" target="_blank">
+          <span class="btn-icon">📱</span> +228 93 14 85 15
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
